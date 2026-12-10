@@ -186,6 +186,15 @@ match those of Make; e.g `ninja -C build -j 20` changes into the
 Ninja defaults to running commands in parallel anyway, so typically
 you don't need to pass `-j`.)
 
+If Ninja reports that the build manifest is still dirty after repeated
+regeneration, run `ninja -n -d explain` with the same `-C` and `-f`
+options as the failing command. It shows why Ninja considers the manifest
+out of date without running the regeneration command. If a generator input
+is newer than the generated manifest, check for an incorrect file timestamp
+or differences between the clocks on the machines that wrote the files.
+If the explanation instead names a missing dependency, inspect the
+manifest generator's inputs and rebuild rule.
+
 
 GNU Jobserver support
 ~~~~~~~~~~~~~~~~~~~~~
